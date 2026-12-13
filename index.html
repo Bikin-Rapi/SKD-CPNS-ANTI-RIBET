@@ -60,8 +60,9 @@ section[id]{scroll-margin-top:24px}
 }
 
 /* ===== logo: satu model untuk semua bagian (panel atas halaman dalam, footer, kartu hasil) =====
-   Wadah pill putih bertepi tipis, kotak petir lime, "Anti" sans tebal navy,
-   "Ribet" serif italic hijau, garis pemisah vertikal, pill "SKD CPNS".
+   Wadah pill putih bertepi tipis, kotak petir lime, "Anti" dan "Ribet" sans
+   yang sama dengan ukuran huruf sama persis ("Anti" sedikit tipis navy,
+   "Ribet" bold hijau), garis pemisah vertikal, pill "SKD CPNS".
    Semua ukuran berbasis em dari font-size .logo, jadi proporsi dan jaraknya
    tetap sama di ukuran berapa pun; layar kecil cukup mengecilkan font-size. */
 .logo{display:inline-flex;align-items:center;color:var(--ink);text-decoration:none;white-space:nowrap;
@@ -72,7 +73,8 @@ section[id]{scroll-margin-top:24px}
   display:grid;place-items:center;color:#0d1b2e;margin-right:.52em}
 .brand-mark svg{width:1.12em;height:1.12em}
 .logo-word{display:inline-flex;align-items:baseline;gap:.3em}
-.logo em{font-family:var(--font-serif);font-style:italic;font-weight:400;font-size:1.28em;letter-spacing:0;color:#6d9f0e}
+.logo-anti{font-weight:500}
+.logo-ribet{font-family:var(--font-sans);font-style:normal;font-weight:700;font-size:1em;color:#6d9f0e}
 .logo-divider{flex:none;width:1.5px;height:1.45em;background:#dde1ec;border-radius:2px;margin:0 .58em}
 .brand-tag{flex:none;font-size:.68em;font-weight:700;letter-spacing:.05em;line-height:1;color:#2f6508;
   background:#e3f6b8;padding:.62em 1.05em;border-radius:999px}
@@ -122,7 +124,8 @@ section[id]{scroll-margin-top:24px}
 .menu-panel.open{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.22,1,.36,1)}
 .menu-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .menu-head h3{font-size:22px}
-.menu-head h3 em{font-family:var(--font-serif);font-style:italic;font-weight:400;font-size:1.2em;letter-spacing:0;color:#6d9f0e}
+.menu-head h3 .logo-anti{font-weight:500}
+.menu-head h3 .logo-ribet{font-family:var(--font-sans);font-style:normal;font-weight:700;font-size:1em;color:#6d9f0e}
 .menu-list{display:grid;gap:4px;margin-top:16px}
 .menu-item{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:none;border:none;
   border-radius:16px;padding:11px 12px;color:var(--ink);min-height:58px;transition:background .15s ease}
@@ -877,7 +880,7 @@ body[data-stage="cover"] .wrap{padding-bottom:14px}
       <span class="sound-state" id="sound-state">Nyala</span>
     </button>
   </div>
-  <a class="logo is-hidden" id="appbar-logo" href="#" data-go="cover" aria-label="Anti Ribet SKD CPNS, kembali ke sampul" aria-hidden="true" tabindex="-1"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span><span class="logo-word">Anti<em>Ribet</em></span><span class="logo-divider" aria-hidden="true"></span><span class="brand-tag">SKD CPNS</span></a>
+  <a class="logo is-hidden" id="appbar-logo" href="#" data-go="cover" aria-label="Anti Ribet SKD CPNS, kembali ke sampul" aria-hidden="true" tabindex="-1"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span><span class="logo-word"><span class="logo-anti">Anti</span><span class="logo-ribet">Ribet</span></span><span class="logo-divider" aria-hidden="true"></span><span class="brand-tag">SKD CPNS</span></a>
   <div class="appbar-side right">
     <button class="appbar-btn" id="btn-menu-top" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="menu-panel">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -1186,7 +1189,7 @@ body[data-stage="cover"] .wrap{padding-bottom:14px}
   </div><!-- /stage-mode -->
 
   <footer class="foot">
-    <a class="logo" href="#" data-go="cover" aria-label="Anti Ribet SKD CPNS, kembali ke sampul"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span><span class="logo-word">Anti<em>Ribet</em></span><span class="logo-divider" aria-hidden="true"></span><span class="brand-tag">SKD CPNS</span></a>
+    <a class="logo" href="#" data-go="cover" aria-label="Anti Ribet SKD CPNS, kembali ke sampul"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span><span class="logo-word"><span class="logo-anti">Anti</span><span class="logo-ribet">Ribet</span></span><span class="logo-divider" aria-hidden="true"></span><span class="brand-tag">SKD CPNS</span></a>
     <span>Semangat belajarnya-biar CPNS gak HIIIHUUU...</span>
   </footer>
 </main>
@@ -1293,7 +1296,7 @@ body[data-stage="cover"] .wrap{padding-bottom:14px}
 <div class="menu-back" id="menu-back"></div>
 <aside class="menu-panel" id="menu-panel" aria-label="Menu" aria-hidden="true">
   <div class="menu-head">
-    <h3>Menu Anti <em>Ribet</em></h3>
+    <h3>Menu <span class="logo-anti">Anti</span> <span class="logo-ribet">Ribet</span></h3>
     <button class="icon-btn" id="menu-close" type="button" aria-label="Tutup menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
@@ -3492,9 +3495,9 @@ function rr(ctx,x,y,w,h,r){
 /* logo pill yang sama dengan .logo di halaman, digambar di kartu hasil */
 function drawLogoPill(ctx,cx,cy,targetW){
   function measure(u){
-    ctx.font='700 '+u+'px "Instrument Sans",sans-serif';
+    ctx.font='500 '+u+'px "Instrument Sans",sans-serif';
     var antiW=ctx.measureText("Anti").width;
-    ctx.font='italic 400 '+(1.28*u)+'px "Instrument Serif",Georgia,serif';
+    ctx.font='700 '+u+'px "Instrument Sans",sans-serif';
     var ribetW=ctx.measureText("Ribet").width;
     ctx.font='700 '+(.68*u)+'px "Instrument Sans",sans-serif';
     var tagTextW=ctx.measureText("SKD CPNS").width+.05*.68*u*7;
@@ -3520,12 +3523,12 @@ function drawLogoPill(ctx,cx,cy,targetW){
   cur+=mark+.52*u;
   ctx.textAlign="left";ctx.textBaseline="middle";
   ctx.fillStyle="#0a1f3d";
-  ctx.font='700 '+u+'px "Instrument Sans",sans-serif';
+  ctx.font='500 '+u+'px "Instrument Sans",sans-serif';
   ctx.fillText("Anti",cur,cy+u*.04);
   cur+=m.antiW+.3*u;
   ctx.fillStyle="#6d9f0e";
-  ctx.font='italic 400 '+(1.28*u)+'px "Instrument Serif",Georgia,serif';
-  ctx.fillText("Ribet",cur,cy+u*.02);
+  ctx.font='700 '+u+'px "Instrument Sans",sans-serif';
+  ctx.fillText("Ribet",cur,cy+u*.04);
   cur+=m.ribetW+.58*u;
   ctx.fillStyle="#dde1ec";rr(ctx,cur,cy-.725*u,3,1.45*u,1.5);ctx.fill();
   cur+=3+.58*u;
