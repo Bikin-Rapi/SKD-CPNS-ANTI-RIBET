@@ -718,20 +718,6 @@ body[data-stage="cover"] .wrap{padding-bottom:14px}
 .cover-stat b{display:block;font-size:27px;font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
 .cover-stat span{display:block;font-size:12px;font-weight:500;color:#eaf7ff;margin-top:5px;line-height:1.4}
 .page-head{margin-top:8px}
-.stepper{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.stepper .st{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted);
-  background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:7px 14px 7px 8px}
-.stepper .st i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--card2);border:1.5px solid var(--line);
-  display:grid;place-items:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--muted)}
-.stepper .st.on{color:var(--ink);border-color:var(--lime-d);background:#f8fee9}
-.stepper .st.on i{background:var(--yellow);border-color:var(--yellow);color:var(--yellow-ink)}
-.stepper .st.done{color:var(--green)}
-.stepper .st.done i{background:var(--green-bg);border-color:var(--green-bg);color:var(--green)}
-.stepper .sep{color:var(--muted);font-weight:700}
-.back-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-.btn-back{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1.5px solid var(--line);
-  color:var(--ink);border-radius:999px;padding:10px 18px;font-weight:700;font-size:14px;min-height:44px}
-.btn-back:hover{border-color:var(--sky)}
 .page-title{font-size:clamp(32px,5.5vw,46px);font-weight:700;letter-spacing:-.04em;line-height:1.06}
 .page-sub{color:var(--muted);font-weight:400;line-height:1.65;font-size:15.5px;margin-top:10px;max-width:62ch}
 /* kalimat pemanasan sebelum mulai, isinya mengikuti materi terpilih */
@@ -755,6 +741,74 @@ body[data-stage="cover"] .wrap{padding-bottom:14px}
 #mode .section-title{margin-top:0}
 .test-btn .test-go{display:block;margin-top:12px;font-size:13.5px;font-weight:700;color:var(--indigo)}
 .test-btn[aria-pressed="true"] .test-go{color:var(--green)}
+
+/* ===== halaman materi: yang bisa ditekan berwarna besar, informasi tenang =====
+   Kartu materi & paket tryout = warna pekat + tombol pill lime, proporsi besar.
+   Dashboard/progres/cara main/fitur/FAQ = datar, pucat, huruf lebih kecil,
+   tanpa bayangan, supaya mata langsung tahu mana yang harus ditekan. */
+#stage-materi .page-head{margin-top:6px}
+#stage-materi .page-title{font-size:clamp(36px,6vw,54px)}
+#stage-materi .page-title .accent{color:#65a30d}
+#stage-materi .page-sub{font-size:15px;margin-top:12px;max-width:58ch}
+#stage-materi #materi{margin-top:24px}
+#stage-materi .test-switch{gap:14px;margin-top:0}
+#stage-materi .test-btn{border:none;color:#fff;border-radius:26px;padding:26px 24px 24px;
+  min-height:200px;display:flex;flex-direction:column;align-items:flex-start}
+#stage-materi #test-tiu{background:linear-gradient(150deg,#2b83e8,#0d4a9e);box-shadow:0 16px 34px rgba(29,111,224,.32)}
+#stage-materi #test-twk{background:linear-gradient(150deg,#e0442e,#9c1c1c);box-shadow:0 16px 34px rgba(200,30,30,.30)}
+#stage-materi #test-tkp{background:linear-gradient(150deg,#12836f,#0b4f4a);box-shadow:0 16px 34px rgba(15,118,110,.32)}
+#stage-materi .test-btn:hover{transform:translateY(-4px)}
+#stage-materi .test-btn:active{transform:translateY(0) scale(.99)}
+#stage-materi .test-btn[aria-pressed="true"]{box-shadow:0 0 0 3px #f2f7ff,0 0 0 6px var(--lime-d),0 16px 34px rgba(13,60,120,.28)}
+#stage-materi .test-btn .test-code{font-size:clamp(44px,6vw,56px);color:#fff}
+#stage-materi .test-btn .test-name{font-size:17px;margin-top:10px}
+#stage-materi .test-btn .test-meta{color:rgba(255,255,255,.87);font-size:13.5px;margin-bottom:18px}
+#stage-materi .test-btn .test-go{display:inline-flex;align-items:center;gap:6px;margin-top:auto;
+  background:var(--yellow);color:var(--yellow-ink);font-size:15px;font-weight:700;
+  padding:11px 18px;border-radius:999px}
+#stage-materi .challenge-bar{margin-top:14px;padding:14px 18px;background:rgba(255,255,255,.72);box-shadow:none}
+#stage-materi .challenge-bar.on{background:linear-gradient(120deg,#fff7ed,#fffbeb)}
+#stage-materi .challenge-ico{width:44px;height:44px;border-radius:13px}
+#stage-materi .challenge-ico svg{width:24px;height:24px}
+#stage-materi .challenge-copy h3{font-size:17px}
+#stage-materi .challenge-copy p{font-size:13.5px}
+#stage-materi .skd-card{margin-top:14px;padding:28px}
+#stage-materi .paket-btn{padding:18px}
+#stage-materi .paket-btn .paket-cta{align-self:flex-start;background:var(--yellow);
+  color:var(--yellow-ink);padding:9px 16px;border-radius:999px;margin-top:8px}
+/* bagian informasi di bawahnya: lebih kecil, datar, dan pucat */
+#stage-materi .section{margin-top:46px}
+#stage-materi .pill-label{background:transparent;border:1px solid var(--line);color:var(--muted);font-size:12px;padding:5px 12px}
+#stage-materi .section-title{font-size:clamp(24px,3.6vw,32px);margin:10px 0 8px}
+#stage-materi .section-sub{font-size:14.5px}
+#stage-materi .dash.standalone{margin-top:42px;background:rgba(255,255,255,.62);box-shadow:none;padding:22px}
+#stage-materi .dash-label{color:var(--muted)}
+#stage-materi .dash-main h2{font-size:clamp(23px,3.4vw,28px)}
+#stage-materi .dash h3{font-size:16px}
+#stage-materi .dash-actions .btn{padding:15px 26px;font-size:16px}
+#stage-materi .stat{background:rgba(238,244,255,.65)}
+#stage-materi .big-stat,#stage-materi .step-card,#stage-materi .prog-card,
+#stage-materi .prog-stat,#stage-materi .faq-list details,#stage-materi .mock{
+  background:rgba(255,255,255,.62);box-shadow:none}
+#stage-materi .big-stat b{font-size:clamp(26px,4vw,34px)}
+#stage-materi .prog-stat b{font-size:25px}
+#stage-materi .step-card{padding:20px}
+#stage-materi .step-num,#stage-materi .feature-list li::before{
+  background:var(--card2);border:1px solid var(--line);color:var(--muted)}
+#stage-materi .step-card h3{font-size:17.5px;margin-top:12px}
+#stage-materi .mock::before{display:none}
+#stage-materi .mock-q{font-size:18px}
+#stage-materi .faq-list summary{font-size:15px}
+#stage-materi .faq-list summary::after{background:transparent;color:var(--muted)}
+#stage-materi .faq-list details[open] summary::after{background:var(--card2);border-color:var(--line);color:var(--muted)}
+@media(max-width:679px){
+  #stage-materi .test-btn{min-height:0;padding:20px 22px}
+  #stage-materi .test-btn .test-code{font-size:38px}
+  #stage-materi .test-btn .test-meta{margin-bottom:14px}
+  #stage-materi .test-btn .test-go{padding:9px 16px}
+  #stage-materi .skd-card{padding:22px}
+  #stage-materi .dash-actions .btn{flex:1}
+}
 
 /* pembahasan santai + langkah hitungan: bagian ini yang paling menonjol,
    poin pentingnya ditebalkan (.fb-key) biar gampang di-notice */
@@ -921,47 +975,36 @@ body[data-stage="cover"] .wrap{padding-bottom:14px}
   <!-- TAHAP 2: MATERI -->
   <div class="stage" id="stage-materi" hidden>
     <div class="page-head">
-      <div class="stepper" aria-label="Langkah: sampul, materi, mode">
-        <span class="st done"><i>&#10003;</i>Sampul</span><span class="sep">&rarr;</span>
-        <span class="st on"><i>2</i>Materi</span><span class="sep">&rarr;</span>
-        <span class="st"><i>3</i>Mode Permainan</span>
-      </div>
-      <div class="back-row"><button class="btn-back" type="button" data-go="cover">&larr; Balik ke Sampul</button></div>
-      <h2 class="page-title">Mau gas <em class="accent">materi</em> apa hari ini?</h2>
-      <p class="page-sub">Klik salah satu materi di bawah, nanti langsung muncul pilihan mode permainannya. Santai aja, materinya bisa diganti kapan pun.</p>
+      <h2 class="page-title">Mau Gas <em class="accent">Materi</em> Apa Hari Ini?</h2>
+      <p class="page-sub">Tekan kartu berwarna di bawah buat lanjut ke mode permainannya &mdash; atau langsung ambil paket Tryout SKD Penuh.</p>
     </div>
 
   <section class="section" id="materi">
-    <div class="section-head">
-      <span class="pill-label">Langkah 2 &middot; Materi</span>
-      <h2 class="section-title">Tiga tes, <em class="accent">satu arena</em></h2>
-      <p class="section-sub">TWK buat wawasan kebangsaan, TIU buat verbal, numerik, dan figural, TKP buat karakter pribadi &mdash; atau langsung simulasi penuh seperti CAT resmi di kartu bawahnya.</p>
-    </div>
     <div class="test-switch" role="group" aria-label="Pilih materi: TIU, TWK, atau TKP">
       <button class="test-btn" type="button" id="test-tiu" aria-pressed="true">
         <span class="test-code">TIU</span>
         <span class="test-name">Tes Inteligensi Umum</span>
         <span class="test-meta">209 soal &middot; 12 subtes verbal, numerik &amp; figural</span>
-        <span class="test-go">Pilih materi ini, lanjut ke mode &rarr;</span>
+        <span class="test-go">Gas TIU &rarr;</span>
       </button>
       <button class="test-btn" type="button" id="test-twk" aria-pressed="false">
         <span class="test-code">TWK</span>
         <span class="test-name">Tes Wawasan Kebangsaan</span>
         <span class="test-meta">100 soal &middot; 5 aspek resmi 2026</span>
-        <span class="test-go">Pilih materi ini, lanjut ke mode &rarr;</span>
+        <span class="test-go">Gas TWK &rarr;</span>
       </button>
       <button class="test-btn" type="button" id="test-tkp" aria-pressed="false">
         <span class="test-code">TKP</span>
         <span class="test-name">Tes Karakteristik Pribadi</span>
         <span class="test-meta">108 soal &middot; 6 aspek resmi 2026, tiap pilihan 1&ndash;5 poin</span>
-        <span class="test-go">Pilih materi ini, lanjut ke mode &rarr;</span>
+        <span class="test-go">Gas TKP &rarr;</span>
       </button>
     </div>
     <div class="challenge-bar" data-challenge-bar>
       <span class="challenge-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5c.8 3.2-.6 4.9-2 6.6C8.7 10.7 7.5 12.2 7.5 14a4.6 4.6 0 0 0 9.2 0c0-1.4-.6-2.6-1.4-3.8-.3 1-.9 1.7-1.8 2.1.5-3.4-.3-6.9-1.5-9.8zM12 21.5a6.9 6.9 0 0 1-6.9-6.9c0-2.5 1.3-4.4 2.7-6.2C9.4 6.4 11 4.4 11 1.8c3 1.7 4.6 4.3 4.9 7 .7-.6 1.2-1.4 1.5-2.4 1.6 1.9 2.5 4.3 2.5 6.8A6.9 6.9 0 0 1 12 21.5z" transform="scale(.92) translate(1,0)"/></svg></span>
       <div class="challenge-copy">
         <h3>Mode <em class="accent">Tantangan</em> <span class="chip challenge-chip">Timer &minus;20%</span></h3>
-        <p>Lagi pede? Nyalakan, timer Tryout SKD Penuh dipangkas dari 100 jadi <b>80 menit</b> &mdash; pilihan ini ikut berlaku ke kuis cepat, tryout per materi, dan latihan. Matikan lagi buat balik ke timer standar ala CAT.</p>
+        <p>Lagi pede? Nyalakan &mdash; timer semua mode dipangkas 20%, Tryout SKD Penuh dari 100 jadi <b>80 menit</b>.</p>
       </div>
       <div class="challenge-side">
         <button class="challenge-switch" type="button" role="switch" aria-checked="false" aria-label="Aktifkan Mode Tantangan, timer 20 persen lebih ketat"><span class="knob"></span></button>
