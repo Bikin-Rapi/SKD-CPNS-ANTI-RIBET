@@ -143,8 +143,9 @@ const QUESTIONS=[
 {tag:"TKP • Profesionalisme",q:"Kamu menemukan kesalahan pada laporan yang sudah kamu kirim ke atasan. Tindakan terbaik adalah …",o:["Diam saja berharap tidak ketahuan","Segera memberi tahu atasan, menjelaskan dampaknya, dan mengirim perbaikan","Menyalahkan rekan yang membantu menyusun laporan","Mengubah laporan diam-diam tanpa pemberitahuan","Menunggu atasan menemukan kesalahan itu"],a:1,points:[1,5,1,2,2],why:"Profesionalisme berarti bertanggung jawab, transparan, dan segera memperbaiki kesalahan."}
 ];
 
+const $=id=>document.getElementById(id);
 // Efek suara seperti versi utama: benar nada naik, salah nada turun, TKP netral, selesai arpeggio.
-let soundOn=localStorage.getItem("antiRibetMiniSound")!=="off";
+let soundOn=true;try{soundOn=localStorage.getItem("antiRibetMiniSound")!=="off"}catch(e){}
 let audioCtx=null;
 function updateSoundToggle(){$("soundToggle").textContent=soundOn?"🔊 Suara: Nyala":"🔇 Suara: Mati"}
 function tone(freq,start,dur,type="sine",vol=.16){
@@ -165,10 +166,9 @@ function playSound(kind){
   else if(kind==="mid"){tone(523.25,0,.18,"sine",.12)}
   else if(kind==="finish"){tone(523.25,0,.18);tone(659.25,.14,.18);tone(783.99,.28,.2);tone(1046.5,.42,.34)}
 }
-$("soundToggle").onclick=()=>{soundOn=!soundOn;localStorage.setItem("antiRibetMiniSound",soundOn?"on":"off");updateSoundToggle();if(soundOn)playSound("good")};
+$("soundToggle").onclick=()=>{soundOn=!soundOn;try{localStorage.setItem("antiRibetMiniSound",soundOn?"on":"off")}catch(e){};updateSoundToggle();if(soundOn)playSound("good")};
 updateSoundToggle();
 let idx=0,score={TIU:0,TWK:0,TKP:0},wrongStreak=0,answered=false;
-const $=id=>document.getElementById(id);
 const sarcasm=["Salah satu masih wajar. Baca alasannya, jangan cuma hafalkan hurufnya.","Dua kali salah. Polanya mulai kelihatan, dan itu bukan pola soal.","Tiga kali beruntun. Tenang, yang perlu diperbaiki caranya, bukan harga dirinya.","Empat kali. Ini sudah bukan kurang beruntung, ini titik lemah yang minta dilatih.","Lima kali atau lebih. Bagus, sekarang kita tahu persis harus mulai dari mana."];
 function show(id){["landing","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id));window.scrollTo({top:0,behavior:"smooth"})}
 function render(){
